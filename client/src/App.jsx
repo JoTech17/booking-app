@@ -7,7 +7,7 @@ import BusinessPage from "./pages/BusinessPage";
 import MyBookings from "./pages/MyBookings";
 import Dashboard from "./pages/Dashboard";
 
-// Customer pages: owner vandhaa dashboard ku anuppum
+// Customer pages: owners are redirected to the dashboard
 function CustomerRoute({ children }) {
   const { user } = useAuth();
   if (!user) return <Navigate to="/login" replace />;
@@ -15,7 +15,7 @@ function CustomerRoute({ children }) {
   return children;
 }
 
-// Owner pages: customer vandhaa home ku anuppum
+// Owner pages: customers are redirected to home
 function OwnerRoute({ children }) {
   const { user } = useAuth();
   if (!user) return <Navigate to="/login" replace />;

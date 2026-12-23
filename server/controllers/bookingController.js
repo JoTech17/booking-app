@@ -147,7 +147,7 @@ export const getBusinessBookings = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
-// Booking status maathum (cancel / confirm)
+// Update booking status (cancel / confirm)
 export const updateBookingStatus = async (req, res) => {
   try {
     const { status } = req.body;
@@ -189,7 +189,7 @@ export const updateBookingStatus = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
-// Owner payment status maathum (shop la cash / UPI vaangina piragu)
+// Owner updates payment status (cash or UPI collected at the shop)
 export const updatePaymentStatus = async (req, res) => {
   try {
     const { paymentStatus } = req.body;

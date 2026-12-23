@@ -21,7 +21,7 @@ export default function BusinessPage() {
   const [booking, setBooking] = useState(false);
   const [refresh, setRefresh] = useState(0);
 
-  // Business and services load pannum
+  // Load business and services
   useEffect(() => {
     Promise.all([api(`/businesses/${id}`), api(`/services/business/${id}`)])
       .then(([b, s]) => {
@@ -32,7 +32,7 @@ export default function BusinessPage() {
       .finally(() => setLoading(false));
   }, [id]);
 
-  // Service and date select pannina, empty slots load pannum
+  // Load available slots when a service and date are selected
   useEffect(() => {
     if (!serviceId || !date) return;
     api(`/bookings/slots?businessId=${id}&serviceId=${serviceId}&date=${date}`)

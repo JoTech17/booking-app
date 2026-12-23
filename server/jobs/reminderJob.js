@@ -21,7 +21,7 @@ export const sendDueReminders = async () => {
     const start = new Date(`${b.date}T${b.startTime}:00`);
     const diff = start - now;
 
-    // Pazhaya booking, illa innum neram irukku na skip
+    // Skip past bookings and bookings that are still far away
     if (diff <= 0 || diff > windowHours * HOUR) continue;
     if (!b.customer?.email) continue;
 
@@ -52,7 +52,7 @@ export const sendDueReminders = async () => {
 };
 
 export const startReminderJob = () => {
-  // Ovvoru nimidamum check pannum
+  // Check every minute
   cron.schedule("* * * * *", async () => {
     if (running) return;
     running = true;

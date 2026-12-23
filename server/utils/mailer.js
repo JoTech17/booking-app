@@ -3,7 +3,7 @@ import nodemailer from "nodemailer";
 let transporterPromise = null;
 
 const createTransporter = async () => {
-  // .env la SMTP_HOST irundha real SMTP use pannum
+  // Use real SMTP if SMTP_HOST is set in .env
   if (process.env.SMTP_HOST) {
     return nodemailer.createTransport({
       host: process.env.SMTP_HOST,
@@ -13,7 +13,7 @@ const createTransporter = async () => {
     });
   }
 
-  // Illa na Ethereal (fake inbox) use pannum
+  // Otherwise use an Ethereal test inbox
   const account = await nodemailer.createTestAccount();
   console.log("Using Ethereal test inbox:", account.user);
   return nodemailer.createTransport({
@@ -27,7 +27,7 @@ const createTransporter = async () => {
 const getTransporter = () => {
   if (!transporterPromise) {
     transporterPromise = createTransporter().catch((err) => {
-      transporterPromise = null; // fail aana marupadiyum try pannum
+      transporterPromise = null; // retry on the next call if setup failed
       throw err;
     });
   }

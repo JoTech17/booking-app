@@ -38,7 +38,7 @@ export default function Dashboard() {
     durationMinutes: "",
   });
 
-  // Owner oda business load pannum
+  // Load the owner business
   useEffect(() => {
     api("/businesses/mine", { token: user.token })
       .then(setBusiness)
@@ -48,7 +48,7 @@ export default function Dashboard() {
       .finally(() => setLoading(false));
   }, [user.token]);
 
-  // Services load pannum
+  // Load services
   useEffect(() => {
     if (!business) return;
     api(`/services/business/${business._id}`)
@@ -56,7 +56,7 @@ export default function Dashboard() {
       .catch((err) => setError(err.message));
   }, [business, reloadServices]);
 
-  // Bookings load pannum
+  // Load bookings
   useEffect(() => {
     if (!business) return;
     api("/bookings/business", { token: user.token })
@@ -155,7 +155,7 @@ export default function Dashboard() {
           <p className="bg-red-100 text-red-700 text-sm p-2 rounded">{error}</p>
         )}
 
-        {/* Business illa na create form */}
+        {/* Show the create form when the owner has no business yet */}
         {!loading && !business && (
           <form
             onSubmit={handleCreateBusiness}

@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 
-// Token irukka, correct ah nu check pannum
+// Check that a valid token is present
 export const protect = async (req, res, next) => {
   try {
     const header = req.headers.authorization;
@@ -25,7 +25,7 @@ export const protect = async (req, res, next) => {
   }
 };
 
-// Owner mattum ulla vidum
+// Allow owners only
 export const ownerOnly = (req, res, next) => {
   if (req.user && req.user.role === "owner") {
     return next();
