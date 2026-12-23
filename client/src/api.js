@@ -1,4 +1,5 @@
-const API_URL = "http://localhost:5000/api";
+// Use localhost locally and VITE_API_URL when deployed
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 export async function api(path, { method = "GET", body, token } = {}) {
   const res = await fetch(`${API_URL}${path}`, {
