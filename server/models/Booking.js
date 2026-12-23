@@ -18,6 +18,7 @@ const bookingSchema = new mongoose.Schema(
       enum: ["unpaid", "paid"],
       default: "unpaid",
     },
+    reminderSent: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

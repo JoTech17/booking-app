@@ -6,10 +6,11 @@ import authRoutes from "./routes/authRoutes.js";
 import businessRoutes from "./routes/businessRoutes.js";
 import serviceRoutes from "./routes/serviceRoutes.js";
 import bookingRoutes from "./routes/bookingRoutes.js";
+import { startReminderJob } from "./jobs/reminderJob.js";
 
 dotenv.config();
 connectDB();
-
+startReminderJob();
 const app = express();
 
 app.use(cors());
